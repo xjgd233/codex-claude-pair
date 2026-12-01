@@ -38,4 +38,6 @@ Claude 的项目级 Stop 钩子会校验任务编号、工作目录与结果状�
 
 ## 文档参考
 
+[工程文档：架构、数据格式、故障恢复与验证](docs/architecture.md)
+
 [PixelMate 的项目展示](https://github.com/xjgd233/PixelMate) · [Superpowers 的工作流文档](https://github.com/obra/superpowers)
