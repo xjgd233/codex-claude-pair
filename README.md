@@ -1,16 +1,41 @@
 # Codex × Claude 双代理协作
 
-Codex 负责规划和复测，Claude Code 按任务单实施。两边使用同一工作区，每次只让一个代理写文件。
+用任务单把工作交给 Claude Code，等它交回结果，再由 Codex 独立复测。仓库包含可复用的 Skill、项目模板和可选的项目级通知。
 
-1. 用 `templates/PROJECT_PLAN.md` 记录里程碑和验收标准。
-2. 用 `templates/TASK.md` 说明允许修改的范围、分支、复测命令和停止条件。
-3. Claude 用 `templates/RESULT.md` 交回结果，Codex 重新运行关键检查后给出 PASS、REWORK 或 BLOCKED。
-4. 可将 `skills/codex-claude-pair` 放到 Codex 的用户技能目录，再显式调用该技能。
+![双代理从计划到验收的工作流](docs/images/workflow.svg)
 
-`handoff/` 包含 Python 交接实验和测试。`project_hook.py --help` 列出项目钩子命令。`queue_handoff.py --help` 列出可用的回执投递参数。使用自动投递前，请在独立测试仓库里确认本机 CLI 支持 `codex queue`，并核对回执是否实际出现在目标聊天中。本机单仓库曾完成端到端验证，长期运行及跨仓库并发尚未验证。手动交接可以直接使用上述模板。
+## 为什么做这个项目
 
-```sh
+两个代理一起做项目，最费劲的是来回传话和对齐状态。谁负责改文件、跑过哪些测试、遇到问题要在哪里停，这些信息容易散在两个聊天窗口里。这里把交接记录留在项目里。两边使用相同的仓库和分支，同一时间由一个代理写文件，每次验收都能回到明确的任务和测试命令。
+
+## 用一个小任务试一遍
+
+| 阶段 | 谁来做 | 交付内容 |
+| --- | --- | --- |
+| 拆任务 | Codex | 复杂改动先填[项目计划](templates/PROJECT_PLAN.md)，当前阶段用[任务单](templates/TASK.md)写清工作区、分支、范围和验收命令。 |
+| 完成改动 | Claude | 核对分支后动手，在[结果单](templates/RESULT.md)里留下文件、测试结果和遗留问题。 |
+| 独立验收 | Codex | 检查完整 Git 状态和文件差异，再重跑关键检查，按证据给出 PASS、REWORK 或 BLOCKED。 |
+
+比如让 Claude 给解析器增加一个空输入测试。任务单写明只改测试文件，把测试命令和预期结果固定下来。Claude 交回结果后，Codex 从文件差异和实际复测判断这项任务能否通过。第一轮可以完全手动交接。
+
+## 安装与测试
+
+将[技能目录](skills/codex-claude-pair)放入 Codex 的用户技能目录。在新的 Codex 聊天里显式调用 **$codex-claude-pair**，给出工作区和要做的事。模板也可以直接复制使用。
+
+~~~sh
 cd handoff
-python3 -m pip install -r requirements.txt
-python3 -m unittest discover -v
-```
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -v
+~~~
+
+## 可选的异步交接
+
+Claude 的项目级 Stop 钩子会校验任务编号、工作目录与结果状态，生成本地回执，再尝试通过 **codex queue** 通知登记的聊天。同一回执只尝试投递一次。超时或失败会保留状态，方便用户回到目标聊天核对。权限通知只提示人工处理。
+
+[查看配置字段、安装命令和排障步骤](docs/async-handoff.md)。自动通知曾在本机单仓库完成验证。长期运行、不同桌面版本和跨仓库并发仍待验证。手动交接只需要模板。
+
+## 文档参考
+
+[PixelMate 的项目展示](https://github.com/xjgd233/PixelMate) · [Superpowers 的工作流文档](https://github.com/obra/superpowers)

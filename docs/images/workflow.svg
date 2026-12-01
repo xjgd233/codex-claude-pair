@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 302" width="1056" height="302" role="img">
+<title>Codex × Claude 双代理协作</title>
+<rect x="1" y="1" width="1054" height="300" rx="22" fill="#101b2b" stroke="#304258"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="42" y="60" font-size="30" font-weight="700" fill="#f4f8ff">Codex × Claude 双代理协作</text>
+<text x="42" y="92" font-size="17" font-weight="400" fill="#becce0">一项任务从明确范围，到交回结果，再到独立验收。</text>
+<rect x="42" y="122" width="220" height="136" rx="14" fill="#1a2a40" stroke="#334964"/>
+<rect x="58" y="140" width="28" height="5" rx="2" fill="#7dd3fc"/>
+<text x="58" y="180" font-size="21" font-weight="700" fill="#f8fbff">Codex 规划</text>
+<text x="58" y="212" font-size="16" font-weight="400" fill="#d0deee">约定范围和验收命令</text>
+<text x="58" y="235" font-size="16" font-weight="400" fill="#d0deee">写入任务单</text>
+<path d="M267 190 h18 m-6 -5 l6 5 -6 5" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+<rect x="292" y="122" width="220" height="136" rx="14" fill="#1a2a40" stroke="#334964"/>
+<rect x="308" y="140" width="28" height="5" rx="2" fill="#7dd3fc"/>
+<text x="308" y="180" font-size="21" font-weight="700" fill="#f8fbff">Claude 执行</text>
+<text x="308" y="212" font-size="16" font-weight="400" fill="#d0deee">在指定分支实施</text>
+<text x="308" y="235" font-size="16" font-weight="400" fill="#d0deee">记录改动和测试</text>
+<path d="M517 190 h18 m-6 -5 l6 5 -6 5" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+<rect x="542" y="122" width="220" height="136" rx="14" fill="#1a2a40" stroke="#334964"/>
+<rect x="558" y="140" width="28" height="5" rx="2" fill="#7dd3fc"/>
+<text x="558" y="180" font-size="21" font-weight="700" fill="#f8fbff">交回结果</text>
+<text x="558" y="212" font-size="16" font-weight="400" fill="#d0deee">手动交接或 Stop 钩子</text>
+<text x="558" y="235" font-size="16" font-weight="400" fill="#d0deee">保留本地回执</text>
+<path d="M767 190 h18 m-6 -5 l6 5 -6 5" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+<rect x="792" y="122" width="220" height="136" rx="14" fill="#1a2a40" stroke="#334964"/>
+<rect x="808" y="140" width="28" height="5" rx="2" fill="#7dd3fc"/>
+<text x="808" y="180" font-size="21" font-weight="700" fill="#f8fbff">Codex 验收</text>
+<text x="808" y="212" font-size="16" font-weight="400" fill="#d0deee">检查差异、独立复测</text>
+<text x="808" y="235" font-size="16" font-weight="400" fill="#d0deee">给出验收结论</text>
+</g>
+</svg>
