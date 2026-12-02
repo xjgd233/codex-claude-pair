@@ -2,7 +2,16 @@
 
 用任务单把工作交给 Claude Code，等它交回结果，再由 Codex 独立复测。仓库包含可复用的 Skill、项目模板和可选的项目级通知。
 
-![双代理从计划到验收的工作流](docs/images/workflow.svg)
+## 一张结果单会触发几次通知？
+
+假设 Claude 写完任务后连续触发两次 Stop。结果单没写完时，Codex 应该收不到通知；补齐后，即使再次触发，也只应尝试投递一次。这是仓库里一个可单独运行的回归案例。
+
+```sh
+cd handoff
+python3 -m unittest -v test_queue_handoff
+```
+
+两项测试分别检查重复触发和投递超时。前者断言通知命令只被调用一次；后者模拟超时，检查状态记为 `unconfirmed` 并保留待处理记录。这组测试模拟通知命令，可以离线复现。[查看测试输入与断言](handoff/test_queue_handoff.py)
 
 ## 为什么做这个项目
 
@@ -32,6 +41,8 @@ python -m unittest discover -v
 
 ## 可选的异步交接
 
+![从任务单到复测的交接顺序](docs/images/workflow.svg)
+
 Claude 的项目级 Stop 钩子会校验任务编号、工作目录与结果状态，生成本地回执，再尝试通过 **codex queue** 通知登记的聊天。同一回执只尝试投递一次。超时或失败会保留状态，方便用户回到目标聊天核对。权限通知只提示人工处理。
 
 [查看配置字段、安装命令和排障步骤](docs/async-handoff.md)。自动通知曾在本机单仓库完成验证。长期运行、不同桌面版本和跨仓库并发仍待验证。手动交接只需要模板。
@@ -39,5 +50,3 @@ Claude 的项目级 Stop 钩子会校验任务编号、工作目录与结果状�
 ## 文档参考
 
 [工程文档：架构、数据格式、故障恢复与验证](docs/architecture.md)
-
-[PixelMate 的项目展示](https://github.com/xjgd233/PixelMate) · [Superpowers 的工作流文档](https://github.com/obra/superpowers)
